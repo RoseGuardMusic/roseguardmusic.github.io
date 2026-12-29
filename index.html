@@ -18,49 +18,60 @@
 <header>
   <a class="logo" href="./"><img class="on-light" src="images/full_logo_red.svg" alt="Rose Guard" width="593" height="420"><img class="on-dark" src="images/full_logo_white.svg" alt="Rose Guard" width="593" height="420"></a>
   <nav class="tabs" aria-label="Site"><a href="./" aria-current="page">Free tools</a><a href="tutorials.html">Tutorials</a><a href="about.html">About me</a></nav>
-  <button type="button" id="theme">Dark version</button>
+  <button type="button" id="theme"><span class="on-light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg>Dark mode</span><span class="on-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>Light mode</span></button>
 </header>
-<main>
+<main class="home">
   <h1>Free tools for music producers</h1>
   <p class="lead">Enjoy these free tools. There are no paid versions, no email required. If you enjoy them, please give me a follow :)</p>
   <p class="follow"><a href="https://www.instagram.com/roseguard.mp3/">Instagram</a><a href="https://soundcloud.com/roseguardmp3">SoundCloud</a><a href="https://www.youtube.com/@RoseGuard.mp3">YouTube</a></p>
 
   <!-- One <article> per tool. When a tool is released, swap its <p class="soon"> for an <a class="go" href="...">. -->
-  <article>
-    <a class="pic" href="https://roseguardmusic.com/rose-meter-web/" tabindex="-1" aria-hidden="true"><img class="on-light" src="images/meter-light.webp" alt="" width="1360" height="826"><img class="on-dark" src="images/meter-dark.webp" alt="" width="1360" height="826"></a>
-    <div>
+  <article class="now">
+    <div class="head">
       <h2>Rose Meter</h2>
       <p>Compare your song to a reference. See where the tone and loudness differ, and switch between the two at matched volume.</p>
+    </div>
+    <div class="pic"><a href="https://roseguardmusic.com/rose-meter-web/" tabindex="-1" aria-hidden="true"><img class="on-light" src="images/meter-light.webp" alt="" width="1360" height="826"><img class="on-dark" src="images/meter-dark.webp" alt="" width="1360" height="826"></a></div>
+    <div class="foot">
       <p class="kind">Works in your browser. Your songs stay on your device.</p>
       <a class="go" href="https://roseguardmusic.com/rose-meter-web/">Open Rose Meter (in the browser)</a>
     </div>
   </article>
 
   <article>
-    <div class="pic"><img src="images/meter-plugin.webp" alt="The Rose Meter plugin’s window: waveforms, loudness, stereo and spectrum for a song and its reference" width="1440" height="900"></div>
-    <div>
+    <div class="head">
       <h2>Rose Meter plugin</h2>
       <p>The more complete version. It sits on your master track and shows waveform, loudness, stereo and spectrum live while you work, next to your reference.</p>
+    </div>
+    <div class="pic"><img src="images/meter-plugin.webp" alt="The Rose Meter plugin’s window: waveforms, loudness, stereo and spectrum for a song and its reference" width="1440" height="900"></div>
+    <div class="foot">
       <p class="kind">VST3 plugin for Ableton Live on Windows.</p>
       <p class="soon">Coming soon</p>
     </div>
   </article>
 
   <article>
-    <div class="pic"><img src="images/vision.webp" alt="City lights streaking behind the words Rose Guard in pink neon" width="1360" height="765"></div>
-    <div>
+    <div class="head">
       <h2>Rose Vision</h2>
       <p>Drop in a picture and it moves with your song. Build scenes, then send them to a second screen or a projector.</p>
+    </div>
+    <div class="pic"><img src="images/vision.webp" alt="City lights streaking behind the words Rose Guard in pink neon" width="1360" height="765"></div>
+    <div class="foot">
       <p class="kind">VST3 plugin for Ableton Live on Windows. Contains flashing lights.</p>
       <p class="soon">Coming soon</p>
     </div>
   </article>
 
   <article>
-    <div class="pic"><img src="images/bloom.webp" alt="Rose Bloom’s window: a red rose opening beside ten effect knobs" width="1350" height="879" loading="lazy"></div>
-    <div>
+    <div class="head">
       <h2>Rose Bloom</h2>
       <p>Build tension with one knob. Turn it up through the build, then snap it back to zero on the drop.</p>
+    </div>
+    <div class="pic">
+      <img id="bloom" src="images/bloom-70.webp" alt="Rose Bloom’s window: a red rose that opens as Intensity goes up, beside ten effect knobs" width="1350" height="894" loading="lazy">
+      <label class="turn" hidden>Turn it up <input type="range" id="intensity" min="0" max="100" step="5" value="70" aria-label="Turn it up: Rose Bloom’s Intensity, in percent"></label>
+    </div>
+    <div class="foot">
       <p class="kind">VST3 plugin for Ableton Live on Windows.</p>
       <p class="soon">Coming soon</p>
     </div>
@@ -70,12 +81,20 @@
   <nav aria-label="Rose Guard elsewhere"><a href="https://soundcloud.com/roseguardmp3">SoundCloud</a><a href="https://www.instagram.com/roseguard.mp3/">Instagram</a><a href="https://www.youtube.com/@RoseGuard.mp3">YouTube</a><a href="https://github.com/RoseGuardMusic">GitHub</a></nav>
 </footer>
 <script>
-{
-  const root = document.documentElement, b = document.getElementById('theme');
-  const label = () => { b.textContent = root.dataset.theme === 'dark' ? 'Light version' : 'Dark version'; };
-  b.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; label(); try { localStorage.setItem('rose-meter-theme', root.dataset.theme); } catch { /* storage is off */ } };
-  label();
-}
+  document.getElementById('theme').onclick = () => {
+    const root = document.documentElement, t = root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('rose-meter-theme', t); } catch { /* storage is off */ }
+  };
+
+  // Rose Bloom: one real screenshot per 5% of Intensity, fetched when someone reaches for the slider
+  {
+    const pic = document.getElementById('bloom'), knob = document.getElementById('intensity'), shots = {};
+    const load = () => { for (let i = 0; i <= 100; i += 5) if (!shots[i]) { shots[i] = new Image(); shots[i].src = `images/bloom-${i}.webp`; } };
+    knob.closest('label').hidden = false;
+    for (const e of ['pointerenter', 'pointerdown', 'focus']) knob.addEventListener(e, load, { once: true });
+    knob.oninput = () => { pic.src = `images/bloom-${knob.value}.webp`; };
+    knob.oninput(); // a reloaded page can keep the slider where it was
+  }
 </script>
 </body>
 </html>

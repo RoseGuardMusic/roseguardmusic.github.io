@@ -18,7 +18,7 @@
 <header>
   <a class="logo" href="./"><img class="on-light" src="images/full_logo_red.svg" alt="Rose Guard" width="593" height="420"><img class="on-dark" src="images/full_logo_white.svg" alt="Rose Guard" width="593" height="420"></a>
   <nav class="tabs" aria-label="Site"><a href="./">Free tools</a><a href="tutorials.html">Tutorials</a><a href="about.html" aria-current="page">About me</a></nav>
-  <button type="button" id="theme">Dark version</button>
+  <button type="button" id="theme"><span class="on-light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg>Dark mode</span><span class="on-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>Light mode</span></button>
 </header>
 <main>
   <h1>About me</h1>
@@ -38,12 +38,10 @@
   <nav aria-label="Rose Guard elsewhere"><a href="https://soundcloud.com/roseguardmp3">SoundCloud</a><a href="https://www.instagram.com/roseguard.mp3/">Instagram</a><a href="https://www.youtube.com/@RoseGuard.mp3">YouTube</a><a href="https://github.com/RoseGuardMusic">GitHub</a></nav>
 </footer>
 <script>
-{
-  const root = document.documentElement, b = document.getElementById('theme');
-  const label = () => { b.textContent = root.dataset.theme === 'dark' ? 'Light version' : 'Dark version'; };
-  b.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; label(); try { localStorage.setItem('rose-meter-theme', root.dataset.theme); } catch { /* storage is off */ } };
-  label();
-}
+  document.getElementById('theme').onclick = () => {
+    const root = document.documentElement, t = root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('rose-meter-theme', t); } catch { /* storage is off */ }
+  };
 </script>
 </body>
 </html>
