@@ -3,17 +3,22 @@
 :root { color-scheme: light; --page: #fff; --text: #000; --heading: #8a181e; --dim: #545454; --line: #d9d2d2; --press: #57020f; --side: max(16px, 4vw, calc(50% - 580px)); }
 :root[data-theme=dark] { color-scheme: dark; --page: #000; --text: #fff; --heading: #fff; --dim: #d6d6d6; --line: #3a3a3a; --press: #b3262e; }
 * { box-sizing: border-box; margin: 0; min-width: 0; }
-body { background: var(--page); color: var(--text); font: 400 17px/1.55 'Merriweather Sans', 'Trebuchet MS', sans-serif; }
+body { display: flex; flex-direction: column; min-height: 100vh; background: var(--page); color: var(--text); font: 400 17px/1.55 'Merriweather Sans', 'Trebuchet MS', sans-serif; }
 :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 [data-theme=dark] .on-light, [data-theme=light] .on-dark { display: none; }
 img { display: block; max-width: 100%; height: auto; }
 
-header { display: flex; align-items: center; justify-content: space-between; padding: 24px var(--side) 0; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px clamp(24px, 4vw, 56px); padding: 24px var(--side) 0; }
+.logo { flex: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.tabs a { padding: 10px 0; color: var(--text); text-decoration: none; }
+.tabs a:hover { text-decoration: underline; text-underline-offset: 8px; }
+.tabs a[aria-current] { color: var(--heading); font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 header img { width: 120px; }
-#theme { min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+#theme { margin-left: auto; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
 #theme:hover, .follow a:hover, footer a:hover { text-decoration-thickness: 3px; }
 
-main { padding: 0 var(--side); }
+main { padding: 0 var(--side) clamp(48px, 7vw, 88px); }
 h1, h2 { font-weight: 800; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
 h1 { margin: 32px 0 12px; font-size: clamp(32px, 5vw, 56px); }
 .lead { max-width: 60ch; color: var(--dim); }
@@ -28,10 +33,22 @@ h2 { margin-bottom: 12px; font-size: clamp(26px, 3vw, 36px); color: var(--headin
 .go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; background: #8a181e; color: #fff; font-weight: 800; text-decoration: none; }
 .go:hover { background: var(--press); }
 .soon { font-weight: 800; }
+.act { margin-top: 28px; }
 
-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin-top: clamp(48px, 7vw, 88px); padding: 20px var(--side) 32px; border-top: 1px solid var(--line); font-size: 15px; }
+.text { max-width: 62ch; }
+.text p + p { margin-top: 16px; }
+.text h2, .part { margin: 40px 0 10px; }
+.text a, .links a { color: var(--heading); font-weight: 800; text-underline-offset: 5px; }
+.text a:hover, .links a:hover { text-decoration-thickness: 3px; }
+.text + .follow { margin-top: 24px; }
+.part { margin-top: clamp(44px, 6vw, 80px); }
+.links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 clamp(28px, 4vw, 56px); padding: 0; list-style: none; }
+.links li { padding: 14px 0; border-top: 1px solid var(--line); }
+.links a { display: inline-block; padding: 4px 0; font-size: 19px; }
+
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin-top: auto; padding: 20px var(--side) 32px; border-top: 1px solid var(--line); font-size: 15px; }
 footer p { color: var(--dim); }
 footer nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
 footer a { color: var(--text); text-underline-offset: 5px; } nav a { padding: 10px 0; }
 
-@media (max-width: 720px) { article { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { article { grid-template-columns: minmax(0, 1fr); } .tabs { order: 1; width: 100%; gap: 0 clamp(14px, 5vw, 28px); } }

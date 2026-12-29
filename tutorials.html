@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorials: Rose Guard</title>
+<meta name="description" content="Music production tutorials by Rose Guard.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="images/rose_fill_red.svg" type="image/svg+xml">
+<script>
+  // before anything is drawn: the visitor's own choice, or else their system's. Shared with the Rose Meter page.
+  { let t = null; try { t = localStorage.getItem('rose-meter-theme'); } catch { /* storage is off */ }
+    document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><img class="on-light" src="images/full_logo_red.svg" alt="Rose Guard" width="593" height="420"><img class="on-dark" src="images/full_logo_white.svg" alt="Rose Guard" width="593" height="420"></a>
+  <nav class="tabs" aria-label="Site"><a href="./">Free tools</a><a href="tutorials.html" aria-current="page">Tutorials</a><a href="about.html">About me</a></nav>
+  <button type="button" id="theme">Dark version</button>
+</header>
+<main>
+  <h1>Tutorials</h1>
+  <p class="lead">The first one is on its way. It’ll go up on YouTube, and I’ll add it here too.</p>
+  <p class="act"><a class="go" href="https://www.youtube.com/@RoseGuard.mp3">Subscribe on YouTube</a></p>
+  <!-- When a video is out, add an <article> here like the ones on index.html: picture, <h2>, one line, <a class="go">. -->
+  <h2 class="part">Channels that helped me</h2>
+  <ul class="links">
+    <li><a href="https://www.youtube.com/@KOLTERCOLOGNE">Kolter</a><p>He breaks down his own house tracks. His tutorials are amazing.</p></li>
+    <li><a href="https://www.youtube.com/@disclosure">Disclosure</a><p>Breakdowns of their own tracks, including Latch and You &amp; Me.</p></li>
+    <li><a href="https://www.youtube.com/@JohnSummit">John Summit</a><p>His own tutorials on tech house and rolling basslines.</p></li>
+    <li><a href="https://www.youtube.com/watch?v=W7ith57X_0Y">Odd Mob: Left To Right breakdown</a><p>One video, on the Kick &amp; Bass channel.</p></li>
+    <li><a href="https://www.youtube.com/@itsalongstoryshort">longstoryshort</a><p>Sound design and production walkthroughs. Highly recommend.</p></li>
+    <li><a href="https://www.youtube.com/@SolStateMusic">Sol State</a><p>Great breakdowns of other artists’ tracks.</p></li>
+    <li><a href="https://www.youtube.com/@Bthelick">Bthelick</a><p>Dance music tutorials on groove, mixing and finishing tracks.</p></li>
+    <li><a href="https://www.youtube.com/@BigZMusic">Big Z</a><p>Tutorials on low end, transitions and atmosphere.</p></li>
+    <li><a href="https://www.youtube.com/@itsthewestend">Westend</a><p>Full tech house tracks made from scratch in Ableton.</p></li>
+  </ul>
+</main>
+<footer>
+  <nav aria-label="Rose Guard elsewhere"><a href="https://soundcloud.com/roseguardmp3">SoundCloud</a><a href="https://www.instagram.com/roseguard.mp3/">Instagram</a><a href="https://www.youtube.com/@RoseGuard.mp3">YouTube</a><a href="https://github.com/RoseGuardMusic">GitHub</a></nav>
+</footer>
+<script>
+{
+  const root = document.documentElement, b = document.getElementById('theme');
+  const label = () => { b.textContent = root.dataset.theme === 'dark' ? 'Light version' : 'Dark version'; };
+  b.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; label(); try { localStorage.setItem('rose-meter-theme', root.dataset.theme); } catch { /* storage is off */ } };
+  label();
+}
+</script>
+</body>
+</html>
