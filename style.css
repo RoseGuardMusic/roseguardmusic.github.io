@@ -11,12 +11,14 @@ img { display: block; max-width: 100%; height: auto; }
 header { display: flex; align-items: center; justify-content: space-between; padding: 24px var(--side) 0; }
 header img { width: 120px; }
 #theme { min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
-#theme:hover, footer a:hover { text-decoration-thickness: 3px; }
+#theme:hover, .follow a:hover, footer a:hover { text-decoration-thickness: 3px; }
 
 main { padding: 0 var(--side); }
 h1, h2 { font-weight: 800; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
 h1 { margin: 32px 0 12px; font-size: clamp(32px, 5vw, 56px); }
 .lead { max-width: 60ch; color: var(--dim); }
+.follow { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 6px; }
+.follow a { padding: 10px 0; color: var(--heading); font-weight: 800; text-underline-offset: 5px; }
 
 article { display: grid; grid-template-columns: 3fr 2fr; gap: 24px clamp(28px, 4vw, 56px); align-items: center; margin-top: clamp(44px, 6vw, 80px); }
 .pic { display: block; border: 1px solid var(--line); }
