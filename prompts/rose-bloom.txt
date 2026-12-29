@@ -1,0 +1,76 @@
+Build me a one-knob build-up effect as an audio plugin (VST3, plus AU if I'm on a Mac), using C++ and JUCE 8. I turn one big knob up through a build, then snap it back to zero on the drop.
+
+BEFORE YOU START
+- Ask me which DAW I use, whether I'm on Windows or Mac, what to call the plugin, and which folder my plugins go in. Suggest sensible defaults.
+- Check which tools I already have. You need CMake, JUCE 8, and a C++ compiler (Visual Studio Build Tools on Windows, Xcode on a Mac). Tell me what's missing and ask before installing anything.
+- I may not know how to code. Do the technical work yourself, and explain what I need to do in plain language.
+
+WHAT IT DOES
+One big knob, Intensity (0 to 100%), drives ten effects at once. Each effect has its own small Amount knob that sets how much of it Intensity brings in. An effect's strength is roughly its Amount times Intensity.
+
+At 0% the audio must pass through bit-identical, once any echo or reverb tail has finished.
+
+THE TEN EFFECTS (the values are what they reach with Amount and Intensity both at 100%)
+1. Low Cut: 24 dB/oct high-pass, sweeping exponentially from 18 Hz to about 3.4 kHz. Resonance rises a little on the way.
+2. High Cut: 24 dB/oct low-pass, from 21 kHz down to about 380 Hz. Same idea.
+3. Drive: tanh saturation, antialiased, input gain from 1x to about 18x. Compensate the level so it gets dirtier, not much louder.
+4. Phaser: 6 all-pass stages with feedback, sweeping between about 350 Hz and 5 kHz. The speed goes from 0.09 Hz to about 2 Hz as Intensity rises. Offset left and right slightly.
+5. Pump: volume ducking on every beat, like a sidechain. Down by up to 92% on the beat, back up by three quarters of the way through it.
+6. Stutter: repeats a slice of the audio, grabbing a fresh slice on every beat. The slice shrinks continuously from 1/2 beat to 1/16 of a beat. Don't jump between note values, because that sounds choppy. Crossfade the repeats over about 3 ms.
+7. Echo: tempo-synced ping-pong delay. Feedback from 20% to about 80%, with the repeats filtered to about 220 Hz to 6.5 kHz and softly saturated. When Riser is on, a frequency shifter in the loop moves each repeat up a little, by up to 55 Hz.
+8. Reverb: a diffuser feeding an 8-line feedback delay network. The decay grows from about 1 to 9 seconds, and the dry signal sinks by up to 45% as it takes over.
+9. Noise: filtered noise that opens from about 350 Hz to 9 kHz.
+10. Riser: an endless riser (Shepard tone). Seven octave-spaced voices slide upward under a fixed loudness curve, faster as Intensity rises.
+
+Signal order: Stutter, Drive, Phaser, Low Cut, High Cut, then Echo and Reverb as sends. Noise and Riser are added on top and also feed the Reverb. Pump goes over everything, then the output level, then the limiter.
+
+IMPORTANT DETAILS
+- Noise and Riser follow the level of the incoming audio, so silence in means silence out.
+- Every effect must ease in smoothly from 0, with no clicks or level jumps. Smooth every parameter.
+- When Intensity returns to 0, the dry signal comes back at once and only the echo and reverb ring out. Freeze their feedback at that moment so the tail sounds natural.
+- When Intensity goes up again, clear the old tails first.
+- Finish with a limiter that holds peaks at about 0 dB, or at the input's own peak if that was hotter. No added latency.
+
+OTHER CONTROLS
+- Tail (0 to 8 s, default 2): how long the echo and reverb ring after the drop. 0 cuts them dead.
+- Build Level (-12 to +6 dB): a level change reached at 100%.
+- Echo Time: 1/16, 1/8 triplet, dotted 1/16, 1/8, 1/4 triplet, dotted 1/8 (default), 1/4, dotted 1/4.
+- Mode: Insert, or Return. Return mode is for return tracks: only the generated and echoed sound comes out, with no dry signal, and it's silent at 0%.
+- Start and End for each effect: the part of the Intensity range where it comes in and where it reaches full. Defaults are 0 and 100%, except Stutter, which starts at 20%.
+- Mute and Solo for each effect. Solo silences the other effects but never my track. Mute wins over Solo.
+- Auto Build: pick 4, 8 or 16 bars and press Go. It starts on the next bar line, raises Intensity evenly, and drops to 0 exactly on the downbeat, accurate to the sample. Take the timing from the DAW's song position so looping works.
+- Everything except Solo can be automated.
+
+PRESETS
+Include these, plus saving my own. A preset stores the effect settings, never Intensity. Any effect not listed is at 0.
+- Clean Sweep: Low Cut 60, Build Level +4 dB
+- Wash Out: Low Cut 52, Echo 45, Reverb 60, Build Level +5 dB
+- White Rush: Low Cut 60, Noise 60
+- Quick Roll: Low Cut 50, Stutter 100 (starts at 40%), Build Level -3 dB
+- Heartbeat: Low Cut 45, Drive 20, Pump 90, Echo 20, Reverb 60, Noise 45, Echo Time 1/8, Build Level +2 dB
+- Endless Stairs: Low Cut 70, Drive 25, Phaser 20, Echo 55, Reverb 55, Noise 20, Riser 70
+- Everything: Low Cut 80, Drive 70, Phaser 40, Pump 30, Stutter 60, Echo 55, Reverb 75, Noise 70, Riser 55
+
+WINDOW
+Keep it plain and neutral: one large Intensity knob showing its value, ten small knobs in a grid with their names, Mute and Solo beside each, and the other controls in a row. Double-clicking a knob resets it. Along the bottom, show one line of help for whatever I'm pointing at, with its live value, such as "Low Cut: cutting below 430 Hz". Make the window resizable.
+
+RULES FOR THE CODE
+- Pick your own four-letter manufacturer and plugin codes, and never change them afterwards. Saved projects use them to find the plugin.
+- Never allocate memory, lock or touch files on the audio thread.
+- Save every setting with the DAW project.
+- Work at any sample rate and block size, in mono and stereo.
+- Keep the audio engine separate from the window, so it can be tested without a DAW.
+
+HOW TO WORK
+1. Build the plugin with Intensity, Low Cut and Reverb only. Install it and let me check that it loads in my DAW.
+2. Add the other effects one or two at a time.
+3. Add Start and End, Mute and Solo, presets and Auto Build.
+4. Write a small test program and run it after every step. Check that 0% is bit-identical, that no effect jumps in level as Intensity sweeps from 0 to 100%, that peaks stay under the limit, that silence in gives silence out, and that Auto Build drops on the right sample.
+5. Render a short demo loop with a build and a drop, so I can hear it without opening my DAW.
+
+EXTRAS, ONCE THAT WORKS (ask me first)
+- More noise types: pink, brown, air, wind, static.
+- More riser types: a supersaw or siren that climbs and lands on a key I pick, and a falling version.
+- My own samples for Noise and Riser, stretched so their position follows Intensity.
+
+If I might share or sell this later, remind me to check JUCE's license first.

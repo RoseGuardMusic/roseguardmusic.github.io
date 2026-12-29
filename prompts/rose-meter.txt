@@ -1,0 +1,74 @@
+Build me a metering plugin for my master track (VST3, plus AU if I'm on a Mac), using C++ and JUCE 8. It shows waveform, loudness, stereo and spectrum live, and compares each of them with a reference song that I drop onto the window.
+
+BEFORE YOU START
+- Ask me which DAW I use, whether I'm on Windows or Mac, what to call the plugin, and which folder my plugins go in. Suggest sensible defaults.
+- Check which tools I already have. You need CMake, JUCE 8, and a C++ compiler (Visual Studio Build Tools on Windows, Xcode on a Mac). Tell me what's missing and ask before installing anything.
+- I may not know how to code. Do the technical work yourself, and explain what I need to do in plain language.
+
+THE MAIN IDEA
+- The audio passes through bit-identical. This plugin only measures, except while Listen is on (see below).
+- I drop a finished song I like onto the window. The plugin measures it once in the background, then every meter shows it as a "ghost" in one fixed colour next to my own reading. Use amber for the reference and nothing else.
+- My sound and the reference must be measured in exactly the same way. If I play the same file that I loaded as the reference, the averages must match to within 0.1 dB.
+
+THE METERS (one resizable window; each can be shown, hidden and reordered)
+
+1. Waveform
+- Scrolls with the newest audio on the right, mirrored around a centre line. Bright inner part = RMS, faint outer part = peak.
+- Coloured by band: low below 200 Hz, mid, and high above 2.5 kHz.
+- Shows 2, 4, 8, 16 or 32 seconds, or locks to one beat or one bar of the DAW's tempo.
+- Signal: left, right, mid (default) or side.
+- Lines at 0, -1, -3, -6 and -12 dB, plus bar lines from the DAW.
+- The reference gets its own lane underneath, at the DAW's song position, level-matched to my track.
+
+2. Loudness
+- LUFS momentary (400 ms), short-term (3 s) and integrated, to ITU-R BS.1770-4 / EBU R128: K-weighting, 400 ms blocks with 75% overlap, a -70 LUFS absolute gate and a -10 LU relative gate.
+- True peak with 4x oversampling, sample peak, short-term max, RMS, and PLR (true peak minus integrated).
+- Bars for left and right with peak hold. Amber above -1 dB, red above 0 dB. Integrated and true peak are the largest numbers.
+
+3. Stereo
+- A goniometer: mid straight up, side to the sides, with a log scale so quiet detail shows. Dots fade in a fraction of a second.
+- Correlation from -1 to +1 for the whole signal, and for low, mid and high separately (split at 200 Hz and 2.5 kHz).
+- The reference shows as an outline around where 97% of its dots land, plus marks on the correlation bars.
+
+4. Spectrum
+- FFT size from 1024 to 16384, default 8192. Log frequency axis from 20 Hz to 20 kHz.
+- Shows mid by default, with mid / side and left / right as options.
+- Tilted 4.5 dB per octave around 1 kHz by default, so a balanced mix looks roughly flat. Show -18 to -78 dB by default, with other ranges to choose from.
+- Pointing at it shows frequency, note name and level. Name the loudest frequency as a note too.
+- "You" can be live, average or both. The average covers everything since I pressed Reset and skips silence. Measure it exactly like the reference: 8192-point Hann window, 50% overlap, mean power of the mid signal, 1/6 octave smoothing. This matters, because a fast live curve never matches an average even when the mixes do.
+- Draw the reference as a dashed line. By default, move it up or down to match my level (mean difference over 100 Hz to 10 kHz), so I compare tone and not loudness. Lightly shade where I'm above it.
+
+5. Spectrogram (hidden by default)
+- Frequency upward, time scrolling left, with an option that zooms in on 20 to 500 Hz.
+
+COMPARING FAIRLY
+- For short-term loudness, momentary and RMS, show the reference's "loud parts": the 95th percentile of its readings, ignoring silence. That's roughly its drop, so I don't have to line the songs up. Measure my own loud parts the same way since Reset, and show the two side by side.
+- Add an option to follow the song position instead, for comparing with an earlier version of my own track.
+
+TOP BAR
+- Reference: load, clear, level match on or off.
+- Band: Full, Sub (20-60 Hz), Kick/bass (60-150 Hz), Low-mid (150-500 Hz), Mid (500 Hz-4 kHz), High (4 kHz and up). Picking one makes every meter show only that band, for me and the reference. The spectrum and spectrogram stay full range, and the spectrum highlights the band. Use 24 dB/oct Linkwitz-Riley filters.
+- Listen: solos the chosen band so I hear what I'm measuring. Fade it over 20 ms. It turns off when I pick Full or close the window, so it can never stay on by accident.
+- Reset: clears every meter.
+- Export: saves a plain text report of everything since Reset: loudness, each band's level compared with the whole mix, stereo, and the spectrum in 1/3 octaves, with my numbers next to the reference's and the difference.
+
+WINDOW
+Keep it plain and neutral: dark grey, one colour for me, amber for the reference, a clear font with fixed-width digits. Give each meter a "?" button that explains in plain language what it shows and what to look for.
+
+RULES FOR THE CODE
+- Pick your own four-letter manufacturer and plugin codes, and never change them afterwards. Saved projects use them to find the plugin.
+- Never allocate memory, lock or touch files on the audio thread.
+- Save every setting with the DAW project.
+- Work at any sample rate and block size, in mono and stereo.
+- The audio thread puts samples and the DAW's position into a lock-free queue, and the window reads them about 60 times a second. Loudness runs all the time, even with the window closed.
+- Analyse the reference on a background thread and show progress. Support WAV, AIFF, FLAC and MP3.
+- Redraw only what changes. Several meters at 60 frames a second get slow if everything is repainted.
+
+HOW TO WORK
+1. Build the plugin with Loudness only. Install it and let me check that it loads in my DAW.
+2. Add Spectrum, then Waveform, then Stereo, then the Spectrogram.
+3. Add the reference song, then Band, Listen and Export.
+4. Write a small test program and run it after every step. Check that the output is bit-identical to the input, that a 1 kHz stereo sine at -23 dBFS peak reads -23.0 LUFS (within 0.1), that a full-scale sine reads 0 dB in the spectrum with the tilt off, that mono gives a correlation of +1, and that a song compared with itself shows no difference.
+5. Have the test program save pictures of the window, and look at them yourself before you show me.
+
+If I might share or sell this later, remind me to check JUCE's license first.

@@ -1,0 +1,80 @@
+Build me an audio-reactive visualizer as an audio plugin (VST3, plus AU if I'm on a Mac), using C++ and JUCE 8. I drop in a picture and it moves with my song, live, inside my DAW. I can also send it to a second screen or a projector.
+
+BEFORE YOU START
+- Ask me which DAW I use, whether I'm on Windows or Mac, what to call the plugin, and which folder my plugins go in. Suggest sensible defaults.
+- Check which tools I already have. You need CMake, JUCE 8, and a C++ compiler (Visual Studio Build Tools on Windows, Xcode on a Mac). Tell me what's missing and ask before installing anything.
+- I may not know how to code. Do the technical work yourself, and explain what I need to do in plain language.
+
+HOW IT'S BUILT
+- The visuals are a web page (plain JavaScript modules and WebGL2, no framework) running inside the plugin window through JUCE's WebBrowserComponent. On Windows, use the WebView2 backend, and show a clear message if WebView2 is missing.
+- Pack the page inside the plugin and serve it with JUCE's resource provider. No web server, no open ports, no internet.
+- The audio passes through untouched. The audio thread only copies samples into a lock-free ring buffer and stores the DAW's tempo and position in atomics.
+- About 60 times a second, the window takes the newest 2048 samples, runs an FFT, and sends the page the spectrum, the RMS level, and the DAW's tempo, beat position, bar start, time signature and play state.
+- Keep the audio analysis separate from the visuals. Every effect only sees one simple "features" object: bass, mid, high, energy, kick, snare, beat position, tempo and spectrum. Then I can also run the page in a normal browser with an audio file, which makes it much quicker to work on.
+
+LISTENING TO THE MUSIC
+- Bass (about 20-250 Hz), mid (250 Hz-2 kHz), high (2-12 kHz) and overall energy, each from 0 to 1. Scale them automatically to the recent quietest and loudest levels (over about 4 seconds), so quiet songs still move. Rise fast, fall slower.
+- Kick: watch 40-120 Hz for sudden rises above the recent average. Snare and hats: the same at 1.8-9 kHz. A hit jumps to 1, then fades over about 0.2 seconds. Ignore a second kick within 0.12 seconds.
+- Bass notes between the beats must not count as kicks. While the DAW plays, learn where the kicks land against its beat (plugin delay can make the audio late), then only accept hits close to that point.
+- When the kick drops out in a breakdown but the music goes on, pulse gently on each beat so the picture doesn't freeze.
+- Beat and bar position come from the DAW. Without one, estimate the tempo from the kicks, or let me tap it.
+
+THE PICTURE
+- Two layers, each with its own effects: Picture (an image or a looping video) and Text in front of it (my artist name, with font, size, position, colour, glow and outline).
+- A scene is an ordered chain of effects with their settings. Each effect is one shader pass that reads the result of the one before, and can also read its own previous frame, for trails.
+- Mirror the image at its edges, so moving or rotating it never shows a gap.
+
+EFFECTS (one small file each, so new ones are easy to add)
+- Kick pulse: zooms in on each kick, with a slight wobble.
+- Shockwave: rings spread from the centre on each kick and bend the picture.
+- Liquid: flowing noise distortion, stronger with bass.
+- RGB split: red and blue pull apart on kicks and highs.
+- Trails: a zooming, turning echo of earlier frames.
+- Glitch: blocks tear sideways on snares.
+- Spin, Mirror, and Kaleidoscope (the bass twists it).
+- Infinite zoom: copies grow out of the centre, timed to bars.
+- Collage: a grid of tiles that reshuffles on the beat.
+- Two-colour grade, Pixelate, Dither, VHS, and Patterned glass.
+- Spectrum bars.
+- Float: sways in time with the bars. Made for the text.
+- Finish: glow, vignette and grain.
+- Strobe: off unless I add it.
+
+Every effect has sliders with sensible defaults, and a one-line explanation when I point at them. Any slider can also swing between two values by itself, in time with the music, over 1/4 to 32 bars.
+
+SCENES
+- Include about ten ready-made scenes, and let me save, rename and delete my own.
+- Show them as live thumbnails made from my own picture.
+- A clicked scene comes in right away, on the next kick, on the next bar, or on the next 4 bars.
+- Transitions: cut, crossfade, dip to black, flash, zoom, wipe, glitch. Both scenes keep moving during the transition.
+- A set list: scenes in order, each with a length in bars, following the DAW's position.
+
+SECOND SCREEN
+- An Output button opens a separate window that shows only the visuals. F or a double-click makes it full screen.
+- Web pop-ups don't work inside a plugin, so make it a second native window with its own web view. Send it finished frames over a BroadcastChannel, and only send the next one when it has shown the last, so frames never pile up.
+- A Blackout button.
+
+SAFETY
+Flashing lights can trigger seizures. Show a short warning the first time the plugin opens. Keep full-screen flashes moderate by default, and never faster than 3 a second.
+
+WINDOW
+Keep it plain and neutral: a large preview, the selected layer's effects and sliders on the right, scene thumbnails along the bottom, and the sound level, tempo and Output along the top. Smallest size about 900 x 560.
+
+RULES FOR THE CODE
+- Pick your own four-letter manufacturer and plugin codes, and never change them afterwards. Saved projects use them to find the plugin.
+- Never allocate memory, lock or touch files on the audio thread.
+- Save every setting with the DAW project.
+- Work at any sample rate and block size, in mono and stereo.
+- Keep my pictures in the web view's own storage (IndexedDB), and set its data folder to a place the plugin can write to. The DAW project stores the settings.
+- Only allow the web view to open the plugin's own pages.
+- If a shader fails to compile, show the error and skip that effect. Never leave a black screen.
+- Change speeds by adding up time frame by frame, so moving a speed slider never makes the picture jump.
+
+HOW TO WORK
+1. Build the page first, in a normal browser: load a song and a picture, with Kick pulse and Finish working. Show me.
+2. Put that page inside the plugin and feed it the DAW's sound. Install it and let me check that it loads.
+3. Add the other effects a few at a time, then scenes, text, transitions, the set list and the second screen.
+4. Test the kick detection with a made-up drum loop at a known tempo, including one with loud bass between the kicks. Count the missed and false hits.
+5. Take screenshots and look at them yourself before you show me.
+
+If I might share or sell this later, remind me to check JUCE's license first.
