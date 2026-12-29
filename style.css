@@ -59,7 +59,11 @@ h2 { margin-bottom: 12px; font-size: clamp(28px, 3.4vw, 42px); }
 .text h2 { margin: 40px 0 10px; }
 .text a, .links a { color: var(--rose); font-weight: 700; text-underline-offset: 5px; }
 .text a:hover, .links a:hover { text-decoration-thickness: 3px; }
-.text + .follow { margin-top: 24px; }
+.beside { display: grid; grid-template-columns: 3fr 2fr; gap: 24px clamp(28px, 4vw, 56px); align-items: start; }
+.beside + .beside { margin-top: clamp(36px, 5vw, 64px); }
+.beside img { width: 100%; }
+.beside .text > h2:first-child { margin-top: 0; }
+.beside + .follow { margin-top: 24px; }
 .part { margin: clamp(44px, 6vw, 80px) 0 16px; }
 .links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 clamp(28px, 4vw, 56px); padding: 0; list-style: none; }
 .links li { padding: 14px 0; border-top: 1px solid var(--rule); }
@@ -75,6 +79,7 @@ footer a { padding: 10px 0; color: var(--text); text-underline-offset: 5px; }
   .tabs { order: 1; width: 100%; gap: 0 clamp(14px, 5vw, 28px); }
   /* name and what it does, then the picture, then the button */
   article { grid-template: 'head' auto 'pic' auto 'foot' auto / minmax(0, 1fr); }
+  .beside { grid-template-columns: minmax(0, 1fr); }
   .pic { margin-top: 18px; }
   .home::before { top: -40px; background-position: right -110px top; opacity: calc(var(--mark) * .75); }
 }
