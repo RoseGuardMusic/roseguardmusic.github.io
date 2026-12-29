@@ -68,7 +68,7 @@
 </header>
 <main class="home">
   <h1>Free tools for music producers</h1>
-  <p class="lead">Enjoy these free tools. There are no paid versions, no email required. If you enjoy them, please give me a follow so you hear about updates and new tools :)</p>
+  <p class="lead">No paid versions, no email required. If you enjoy the tools, please give me a follow so you hear about updates and new ones&nbsp;:)</p>
   <p class="follow"><a href="https://www.instagram.com/roseguard.mp3/">Instagram</a><a href="https://soundcloud.com/roseguardmp3">SoundCloud</a><a href="https://www.youtube.com/@RoseGuard.mp3">YouTube</a></p>
 
   <!-- One <article> per tool. When a tool is released, swap its <p class="soon"> for an <a class="go" href="...">. -->
@@ -93,6 +93,13 @@
     <div class="foot">
       <p class="kind">VST3 plugin for Ableton Live on Windows.</p>
       <p class="soon">Coming soon</p>
+      <button type="button" class="make" aria-expanded="false" aria-controls="rose-meter-prompt">Make your own with AI</button>
+    </div>
+    <div class="prompt" id="rose-meter-prompt" data-file="prompts/rose-meter.txt" hidden>
+      <h3>Make your own Rose Meter</h3>
+      <p>Copy this prompt into an AI coding tool that can work on your computer, such as Claude Code or Codex. It describes what Rose Meter does, with a plain design you can change. Your version won’t be identical.</p>
+      <p class="do"><button type="button" class="go copy">Copy prompt</button><a href="prompts/rose-meter.txt">Open as a text file</a></p>
+      <pre tabindex="0" role="region" aria-label="Prompt for Rose Meter"></pre>
     </div>
   </article>
 
@@ -105,6 +112,13 @@
     <div class="foot">
       <p class="kind">VST3 plugin for Ableton Live on Windows. Contains flashing lights.</p>
       <p class="soon">Coming soon</p>
+      <button type="button" class="make" aria-expanded="false" aria-controls="rose-vision-prompt">Make your own with AI</button>
+    </div>
+    <div class="prompt" id="rose-vision-prompt" data-file="prompts/rose-vision.txt" hidden>
+      <h3>Make your own Rose Vision</h3>
+      <p>Copy this prompt into an AI coding tool that can work on your computer, such as Claude Code or Codex. It describes what Rose Vision does, with a plain design you can change. Your version won’t be identical.</p>
+      <p class="do"><button type="button" class="go copy">Copy prompt</button><a href="prompts/rose-vision.txt">Open as a text file</a></p>
+      <pre tabindex="0" role="region" aria-label="Prompt for Rose Vision"></pre>
     </div>
   </article>
 
@@ -120,6 +134,13 @@
     <div class="foot">
       <p class="kind">VST3 plugin for Ableton Live on Windows.</p>
       <p class="soon">Coming soon</p>
+      <button type="button" class="make" aria-expanded="false" aria-controls="rose-bloom-prompt">Make your own with AI</button>
+    </div>
+    <div class="prompt" id="rose-bloom-prompt" data-file="prompts/rose-bloom.txt" hidden>
+      <h3>Make your own Rose Bloom</h3>
+      <p>Copy this prompt into an AI coding tool that can work on your computer, such as Claude Code or Codex. It describes what Rose Bloom does, with a plain design you can change. Your version won’t be identical.</p>
+      <p class="do"><button type="button" class="go copy">Copy prompt</button><a href="prompts/rose-bloom.txt">Open as a text file</a></p>
+      <pre tabindex="0" role="region" aria-label="Prompt for Rose Bloom"></pre>
     </div>
   </article>
 </main>
@@ -141,6 +162,31 @@
     for (const e of ['pointerenter', 'pointerdown', 'focus']) knob.addEventListener(e, load, { once: true });
     knob.oninput = () => { pic.src = `images/bloom-${knob.value}.webp`; };
     knob.oninput(); // a reloaded page can keep the slider where it was
+  }
+
+  // "Make your own with AI": the prompts are text files in prompts/, fetched when someone opens one
+  for (const open of document.querySelectorAll('.make')) {
+    const panel = document.getElementById(open.getAttribute('aria-controls')), text = panel.querySelector('pre'), copy = panel.querySelector('.copy');
+    let loaded = false;
+    open.onclick = async () => {
+      panel.hidden = !panel.hidden;
+      open.setAttribute('aria-expanded', !panel.hidden);
+      if (panel.hidden || loaded) return;
+      copy.disabled = true;
+      text.textContent = 'Loading…';
+      try {
+        const r = await fetch(panel.dataset.file);
+        if (!r.ok) throw r.status;
+        text.textContent = await r.text();
+        loaded = true; copy.disabled = false;
+      } catch { text.textContent = 'The prompt didn’t load. Try the text file link above.'; }
+    };
+    let back;
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(text.textContent); copy.textContent = 'Copied'; }
+      catch { getSelection().selectAllChildren(text); copy.textContent = 'Selected, now copy it'; }
+      clearTimeout(back); back = setTimeout(() => { copy.textContent = 'Copy prompt'; }, 2500);
+    };
   }
 </script>
 </body>
