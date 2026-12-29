@@ -1,0 +1,35 @@
+/* The look follows the Rose Guard brand book, like the Rose Meter page: white or black, Merriweather Sans, rose red #8a181e. */
+@font-face { font-family: 'Merriweather Sans'; src: url(fonts/MerriweatherSans.ttf); font-weight: 300 800; font-display: swap; }
+:root { color-scheme: light; --page: #fff; --text: #000; --heading: #8a181e; --dim: #545454; --line: #d9d2d2; --press: #57020f; --side: max(16px, 4vw, calc(50% - 580px)); }
+:root[data-theme=dark] { color-scheme: dark; --page: #000; --text: #fff; --heading: #fff; --dim: #d6d6d6; --line: #3a3a3a; --press: #b3262e; }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+body { background: var(--page); color: var(--text); font: 400 17px/1.55 'Merriweather Sans', 'Trebuchet MS', sans-serif; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+[data-theme=dark] .on-light, [data-theme=light] .on-dark { display: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+header { display: flex; align-items: center; justify-content: space-between; padding: 24px var(--side) 0; }
+header img { width: 120px; }
+#theme { min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+#theme:hover, footer a:hover { text-decoration-thickness: 3px; }
+
+main { padding: 0 var(--side); }
+h1, h2 { font-weight: 800; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+h1 { margin: 32px 0 12px; font-size: clamp(32px, 5vw, 56px); }
+.lead { max-width: 60ch; color: var(--dim); }
+
+article { display: grid; grid-template-columns: 3fr 2fr; gap: 24px clamp(28px, 4vw, 56px); align-items: center; margin-top: clamp(44px, 6vw, 80px); }
+.pic { display: block; border: 1px solid var(--line); }
+.pic img { width: 100%; }
+h2 { margin-bottom: 12px; font-size: clamp(26px, 3vw, 36px); color: var(--heading); }
+.kind { margin: 12px 0 20px; color: var(--dim); font-size: 15px; }
+.go { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; background: #8a181e; color: #fff; font-weight: 800; text-decoration: none; }
+.go:hover { background: var(--press); }
+.soon { font-weight: 800; }
+
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin-top: clamp(48px, 7vw, 88px); padding: 20px var(--side) 32px; border-top: 1px solid var(--line); font-size: 15px; }
+footer p { color: var(--dim); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
+footer a { color: var(--text); text-underline-offset: 5px; } nav a { padding: 10px 0; }
+
+@media (max-width: 720px) { article { grid-template-columns: minmax(0, 1fr); } }
