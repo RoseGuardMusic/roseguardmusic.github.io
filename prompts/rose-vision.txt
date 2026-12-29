@@ -76,5 +76,3 @@ HOW TO WORK
 3. Add the other effects a few at a time, then scenes, text, transitions, the set list and the second screen.
 4. Test the kick detection with a made-up drum loop at a known tempo, including one with loud bass between the kicks. Count the missed and false hits.
 5. Take screenshots and look at them yourself before you show me.
-
-If I might share or sell this later, remind me to check JUCE's license first.

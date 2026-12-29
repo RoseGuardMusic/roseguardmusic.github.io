@@ -70,5 +70,3 @@ HOW TO WORK
 3. Add the reference song, then Band, Listen and Export.
 4. Write a small test program and run it after every step. Check that the output is bit-identical to the input, that a 1 kHz stereo sine at -23 dBFS peak reads -23.0 LUFS (within 0.1), that a full-scale sine reads 0 dB in the spectrum with the tilt off, that mono gives a correlation of +1, and that a song compared with itself shows no difference.
 5. Have the test program save pictures of the window, and look at them yourself before you show me.
-
-If I might share or sell this later, remind me to check JUCE's license first.

@@ -72,5 +72,3 @@ EXTRAS, ONCE THAT WORKS (ask me first)
 - More noise types: pink, brown, air, wind, static.
 - More riser types: a supersaw or siren that climbs and lands on a key I pick, and a falling version.
 - My own samples for Noise and Riser, stretched so their position follows Intensity.
-
-If I might share or sell this later, remind me to check JUCE's license first.

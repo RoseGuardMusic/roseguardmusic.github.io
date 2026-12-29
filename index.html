@@ -93,7 +93,7 @@
     <div class="foot">
       <p class="kind">VST3 plugin for Ableton Live on Windows.</p>
       <p class="soon">Coming soon</p>
-      <button type="button" class="make" aria-expanded="false" aria-controls="rose-meter-prompt">Make your own with AI</button>
+      <button type="button" class="make" aria-expanded="false" aria-controls="rose-meter-prompt" aria-label="Prompt for Rose Meter">Prompt</button>
     </div>
     <div class="prompt" id="rose-meter-prompt" data-file="prompts/rose-meter.txt" hidden>
       <h3>Make your own Rose Meter</h3>
@@ -112,7 +112,7 @@
     <div class="foot">
       <p class="kind">VST3 plugin for Ableton Live on Windows. Contains flashing lights.</p>
       <p class="soon">Coming soon</p>
-      <button type="button" class="make" aria-expanded="false" aria-controls="rose-vision-prompt">Make your own with AI</button>
+      <button type="button" class="make" aria-expanded="false" aria-controls="rose-vision-prompt" aria-label="Prompt for Rose Vision">Prompt</button>
     </div>
     <div class="prompt" id="rose-vision-prompt" data-file="prompts/rose-vision.txt" hidden>
       <h3>Make your own Rose Vision</h3>
@@ -134,7 +134,7 @@
     <div class="foot">
       <p class="kind">VST3 plugin for Ableton Live on Windows.</p>
       <p class="soon">Coming soon</p>
-      <button type="button" class="make" aria-expanded="false" aria-controls="rose-bloom-prompt">Make your own with AI</button>
+      <button type="button" class="make" aria-expanded="false" aria-controls="rose-bloom-prompt" aria-label="Prompt for Rose Bloom">Prompt</button>
     </div>
     <div class="prompt" id="rose-bloom-prompt" data-file="prompts/rose-bloom.txt" hidden>
       <h3>Make your own Rose Bloom</h3>
@@ -164,7 +164,7 @@
     knob.oninput(); // a reloaded page can keep the slider where it was
   }
 
-  // "Make your own with AI": the prompts are text files in prompts/, fetched when someone opens one
+  // "Prompt" buttons: the prompts are text files in prompts/, fetched when someone opens one
   for (const open of document.querySelectorAll('.make')) {
     const panel = document.getElementById(open.getAttribute('aria-controls')), text = panel.querySelector('pre'), copy = panel.querySelector('.copy');
     let loaded = false;
