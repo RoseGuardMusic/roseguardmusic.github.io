@@ -24,7 +24,7 @@
   { let t = null; try { t = localStorage.getItem('rose-meter-theme'); } catch { /* storage is off */ }
     document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
 </script>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -68,10 +68,10 @@
 </header>
 <main class="home">
   <h1>Free tools for music producers</h1>
-  <p class="lead">No paid versions, no email required. If you enjoy the tools, please give me a follow so you hear about updates and new ones&nbsp;:)</p>
-  <p class="follow"><a href="https://www.instagram.com/roseguard.mp3/">Instagram</a><a href="https://soundcloud.com/roseguardmp3">SoundCloud</a><a href="https://www.youtube.com/@RoseGuard.mp3">YouTube</a></p>
+  <p class="lead">No paid versions, no email required.</p>
 
-  <!-- One <article> per tool. When a Browser or Plugin Version is out, swap its <span class="go off"> for <a class="go" href="..." aria-label="Browser Version of Rose X">. -->
+  <!-- One <article> per tool. When a Browser or Plugin Version is out, swap its <span class="go off"> for <a class="go" href="..." aria-label="Browser Version of Rose X">.
+       Nothing out yet (Rose Bloom): no buttons, a "Coming soon" line and a .hear link instead. Put the buttons back (<p class="get">) with its first release. -->
   <article class="now">
     <div class="head">
       <h2>Rose Meter</h2>
@@ -92,8 +92,8 @@
     <div class="pic"><img src="images/meter-plugin.webp" alt="The Rose Meter plugin’s window: waveforms, loudness, stereo and spectrum for a song and its reference" width="1440" height="900"></div>
     <div class="foot">
       <p class="kind">VST3 plugin for Ableton Live on Windows.</p>
-      <p class="get"><a class="go" href="https://roseguardmusic.com/rose-meter-web/" aria-label="Browser Version of Rose Meter">Browser Version</a><span class="go off">Plugin Version <small>soon</small></span></p>
-      <button type="button" class="make" aria-expanded="false" aria-controls="rose-meter-prompt" aria-label="Prompt for Rose Meter">Prompt</button>
+      <p class="get"><span class="go off">Plugin Version <small>soon</small></span></p>
+      <button type="button" class="make" aria-expanded="false" aria-controls="rose-meter-prompt" aria-label="Build your own with AI: Rose Meter">Build your own with AI</button>
     </div>
     <div class="prompt" id="rose-meter-prompt" data-file="prompts/rose-meter.txt" hidden>
       <h3>Make your own Rose Meter</h3>
@@ -112,7 +112,7 @@
     <div class="foot">
       <p class="kind">Works in your browser. The VST3 plugin is for Ableton Live on Windows. Contains flashing lights.</p>
       <p class="get"><a class="go" href="https://roseguardmusic.com/rose-vision-web/" aria-label="Browser Version of Rose Vision">Browser Version</a><span class="go off">Plugin Version <small>soon</small></span></p>
-      <button type="button" class="make" aria-expanded="false" aria-controls="rose-vision-prompt" aria-label="Prompt for Rose Vision">Prompt</button>
+      <button type="button" class="make" aria-expanded="false" aria-controls="rose-vision-prompt" aria-label="Build your own with AI: Rose Vision">Build your own with AI</button>
     </div>
     <div class="prompt" id="rose-vision-prompt" data-file="prompts/rose-vision.txt" hidden>
       <h3>Make your own Rose Vision</h3>
@@ -132,9 +132,9 @@
       <label class="turn" hidden>Turn it up <input type="range" id="intensity" min="0" max="100" step="5" value="70" aria-label="Turn it up: Rose Bloom’s Intensity, in percent"></label>
     </div>
     <div class="foot">
-      <p class="kind">VST3 plugin for Ableton Live on Windows.</p>
-      <p class="get"><span class="go off">Browser Version <small>soon</small></span><span class="go off">Plugin Version <small>soon</small></span></p>
-      <button type="button" class="make" aria-expanded="false" aria-controls="rose-bloom-prompt" aria-label="Prompt for Rose Bloom">Prompt</button>
+      <p class="kind">Coming soon, in your browser and as a VST3 plugin for Ableton Live on Windows.</p>
+      <p class="hear"><a href="https://www.instagram.com/roseguard.mp3/">Follow on Instagram to hear when it’s out</a></p>
+      <button type="button" class="make" aria-expanded="false" aria-controls="rose-bloom-prompt" aria-label="Build your own with AI: Rose Bloom">Build your own with AI</button>
     </div>
     <div class="prompt" id="rose-bloom-prompt" data-file="prompts/rose-bloom.txt" hidden>
       <h3>Make your own Rose Bloom</h3>
@@ -143,6 +143,11 @@
       <pre tabindex="0" role="region" aria-label="Prompt for Rose Bloom"></pre>
     </div>
   </article>
+
+  <section class="ask" aria-label="Follow Rose Guard">
+    <p class="lead">If you enjoy the tools, please give me a follow so you hear about updates and new ones&nbsp;:)</p>
+    <p class="follow"><a href="https://www.instagram.com/roseguard.mp3/">Instagram</a><a href="https://soundcloud.com/roseguardmp3">SoundCloud</a><a href="https://www.youtube.com/@RoseGuard.mp3">YouTube</a></p>
+  </section>
 </main>
 <footer>
   <nav aria-label="Rose Guard elsewhere"><a href="https://soundcloud.com/roseguardmp3">SoundCloud</a><a href="https://www.instagram.com/roseguard.mp3/">Instagram</a><a href="https://www.youtube.com/@RoseGuard.mp3">YouTube</a><a href="https://github.com/RoseGuardMusic">GitHub</a></nav>
@@ -164,7 +169,7 @@
     knob.oninput(); // a reloaded page can keep the slider where it was
   }
 
-  // "Prompt" buttons: the prompts are text files in prompts/, fetched when someone opens one
+  // "Build your own with AI" buttons: the prompts are text files in prompts/, fetched when someone opens one
   for (const open of document.querySelectorAll('.make')) {
     const panel = document.getElementById(open.getAttribute('aria-controls')), text = panel.querySelector('pre'), copy = panel.querySelector('.copy');
     let loaded = false;

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found: Rose Guard</title>
+<meta name="robots" content="noindex">
+<!-- GitHub shows this page for any address that doesn't exist, so its links and files start with / -->
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/images/rose_fill_red.svg" type="image/svg+xml">
+<script>
+  // before anything is drawn: the visitor's own choice, or else their system's. Shared with the Rose Meter page.
+  { let t = null; try { t = localStorage.getItem('rose-meter-theme'); } catch { /* storage is off */ }
+    document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+</script>
+<link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body>
+<header>
+  <a class="logo" href="/"><img class="on-light" src="/images/full_logo_red.svg" alt="Rose Guard" width="593" height="420"><img class="on-dark" src="/images/full_logo_white.svg" alt="Rose Guard" width="593" height="420"></a>
+  <nav class="tabs" aria-label="Site"><a href="/">Free tools</a><a href="/tutorials.html">Tutorials</a><a href="/about.html">About me</a></nav>
+  <button type="button" id="theme"><span class="on-light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg>Dark mode</span><span class="on-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>Light mode</span></button>
+</header>
+<main>
+  <h1>Page not found</h1>
+  <p class="lead">There’s nothing at this address. The link may be old or mistyped.</p>
+  <p class="act"><a class="go" href="/">See the free tools</a></p>
+</main>
+<footer>
+  <nav aria-label="Rose Guard elsewhere"><a href="https://soundcloud.com/roseguardmp3">SoundCloud</a><a href="https://www.instagram.com/roseguard.mp3/">Instagram</a><a href="https://www.youtube.com/@RoseGuard.mp3">YouTube</a><a href="https://github.com/RoseGuardMusic">GitHub</a></nav>
+  <p>No cookies, no tracking.</p>
+</footer>
+<script>
+  document.getElementById('theme').onclick = () => {
+    const root = document.documentElement, t = root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('rose-meter-theme', t); } catch { /* storage is off */ }
+  };
+</script>
+</body>
+</html>
